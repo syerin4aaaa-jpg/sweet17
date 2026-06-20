@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Seventeen Halimatus Sa'diyah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#a78bfa,#c084fc,#e9d5ff);
+    color:white;
+    overflow-x:hidden;
+}
+
+section{
+    min-height:100vh;
+    padding:40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+h1{font-size:2.5rem;margin-bottom:10px;}
+p{max-width:700px;line-height:1.8;}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#7c3aed;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    width:90%;
+    max-width:900px;
+}
+
+/* SLIDER PRO */
+.slider-wrapper{
+    position:relative;
+    overflow:hidden;
+}
+
+.slider{
+    display:flex;
+    transition:transform 0.5s ease;
+}
+
+.slide{
+    min-width:100%;
+    height:350px;
+}
+
+.slide img,
+.slide video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* tombol slider */
+.nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:white;
+    color:#7c3aed;
+    border:none;
+    padding:10px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#prev{left:10px;}
+#next{right:10px}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(720deg);}
+}
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    background-image:radial-gradient(white 1px,transparent 1px);
+    background-size:50px 50px;
+    opacity:0.2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="semuaaku.mp3"></audio>
+
+<!-- PAGE 1 -->
+<section id="home">
+    <h1>🎂 Happy Sweet Seventeen 🎂</h1>
+    <h1>HALIMATUS SA'DIYAH</h1>
+    <p>17 tahun perjalanan, cerita, tawa, dan mimpi yang terus tumbuh.</p>
+
+    <button class="btn" onclick="start()">Mulai 💜</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="gallery" style="display:none;">
+    <div class="card">
+        <h2>📸 Kenangan Singkat</h2>
+
+        <div class="slider-wrapper">
+
+            <button class="nav-btn" id="prev" onclick="prevSlide()">◀</button>
+
+            <div class="slider" id="slider">
+
+                <div class="slide"><img src="foto/fto1.jpg"></div>
+                <div class="slide"><img src="foto/fto2.jpg"></div>
+                <div class="slide"><img src="foto/fto3.jpeg"></div>
+                <div class="slide"><img src="foto/fto4.jpeg"></div>
+                <div class="slide"><img src="foto/fto5.jpeg"></div>
+                <div class="slide"><img src="foto/fto6.jpeg"></div>
+
+                <div class="slide">
+                    <video id="mainVideo" src="videoo.mp4" controls playsinline></video>
+                </div>
+
+            </div>
+
+            <button class="nav-btn" id="next" onclick="nextSlide()">▶</button>
+
+        </div>
+
+        <button class="btn" onclick="showMessage()">Lanjut 💜</button>
+    </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="message" style="display:none;">
+    <div class="card">
+        <h2>💌 Pesan Untukmu</h2>
+
+        <p id="typing" style="white-space:pre-line;"></p>
+
+        <button class="btn" onclick="showWishes()">17 Harapan ✨</button>
+    </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="wishes" style="display:none;">
+    <div class="card">
+        <h2>✨ 17 Harapan ✨</h2>
+        <p>
+        1. Bahagia selalu<br>
+        2. Sehat selalu<br>
+        3. Sukses di masa depan<br>
+        4. Dikelilingi orang baik<br>
+        5. Mimpi tercapai<br>
+        6. Selalu tersenyum<br>
+        7. Dimudahkan urusan<br>
+        8. Hati tenang<br>
+        9. Rezeki lancar<br>
+        10. Jadi pribadi lebih kuat<br>
+        11. Dicintai orang baik<br>
+        12. Tidak mudah menyerah<br>
+        13. Selalu bersyukur<br>
+        14. Banyak peluang baik<br>
+        15. Masa depan cerah<br>
+        16. Hidup penuh keberkahan<br>
+        17. Selalu jadi dirimu sendiri 💜
+        </p>
+
+        <button class="btn" onclick="end()">Last 🎁</button>
+    </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="end" style="display:none;">
+    <div class="card">
+        <h1>💜 Untuk Halimatus Sa'diyah 💜</h1>
+
+        <p>
+            Selamat Sweet Seventeen 💜<br><br>
+            Semoga semua impianmu tercapai, dan hari-harimu selalu dipenuhi kebahagiaan.<br><br>
+            Terima kasih sudah menjadi bagian dari banyak cerita indah sejak SD sampai sekarang.<br><br>
+            Tetap jadi dirimu sendiri, tetap kuat, dan tetap bersinar ✨
+        </p>
+
+        <h3 style="margin-top:20px;">
+            — Dari, <b>Syerin Adira Nisty</b>
+        </h3>
+    </div>
+</section>
+
+<script>
+
+let music = document.getElementById("bgMusic");
+let slider = document.getElementById("slider");
+let video = document.getElementById("mainVideo");
+
+let index = 0;
+
+// START
+function start(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("gallery").style.display="flex";
+    music.play().catch(()=>{});
+}
+
+// SLIDER FUNCTION
+function showSlide(i){
+    let total = document.querySelectorAll(".slide").length;
+
+    if(i < 0) index = total - 1;
+    else if(i >= total) index = 0;
+    else index = i;
+
+    slider.style.transform = `translateX(${-index * 100}%)`;
+}
+
+function nextSlide(){ showSlide(index + 1); }
+function prevSlide(){ showSlide(index - 1); }
+
+setInterval(()=>{ nextSlide(); }, 4000);
+
+// VIDEO CONTROL MUSIK
+video.addEventListener("play", () => music.pause());
+video.addEventListener("pause", () => music.play().catch(()=>{}));
+video.addEventListener("ended", () => music.play().catch(()=>{}));
+
+// PESAN
+function showMessage(){
+    document.getElementById("gallery").style.display="none";
+    document.getElementById("message").style.display="flex";
+    typeText();
+}
+
+// 💜 TEXT SUDAH DIPANJANGKAN
+function typeText(){
+let text =
+`Hai Halimatus Sa'diyah...
+
+Selamat ulang tahun ke-17 💜
+
+Hari ini bukan hanya tentang bertambahnya usia, tapi juga tentang perjalanan panjang yang sudah kamu lewati sampai di titik ini.
+
+Sejak dulu, dari masa sekolah dasar sampai sekarang, banyak cerita yang sudah kamu ukir. Ada tawa, ada canda, ada juga hari-hari yang mungkin tidak selalu mudah, tapi kamu tetap bertahan dan terus melangkah.
+
+Di usia 17 ini, kamu sedang berada di fase yang indah sekaligus penting dalam hidupmu. Banyak hal baru yang akan kamu temui, banyak keputusan yang akan kamu ambil, dan banyak mimpi yang sedang menunggu untuk diwujudkan.
+
+Aku berharap kamu selalu dikelilingi oleh orang-orang yang tulus, yang benar-benar peduli dan ingin melihat kamu bahagia.
+
+Semoga setiap langkahmu selalu dimudahkan, setiap usaha yang kamu lakukan tidak pernah sia-sia, dan setiap doa yang kamu panjatkan selalu menemukan jalannya.
+
+Jangan pernah merasa sendiri, karena kamu lebih kuat dari yang kamu pikirkan, dan kamu lebih berharga dari yang kamu sadari.
+
+Tetap jadi Halimatus yang aku kenal sejak dulu... baik, tulus, sederhana, dan punya hati yang hangat.
+
+Teruslah tumbuh menjadi versi terbaik dari dirimu sendiri, tanpa harus menjadi orang lain.
+
+Selamat menikmati usia 17 tahun ini, semoga menjadi awal dari banyak hal indah dalam hidupmu 💜✨`;
+
+    let i=0;
+    let el=document.getElementById("typing");
+
+    let interval=setInterval(()=>{
+        el.innerHTML += text[i];
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },35);
+}
+
+// NEXT PAGE
+function showWishes(){
+    document.getElementById("message").style.display="none";
+    document.getElementById("wishes").style.display="flex";
+}
+
+function end(){
+    document.getElementById("wishes").style.display="none";
+    document.getElementById("end").style.display="flex";
+}
+
+// CONFETTI
+for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#fff","#e9d5ff","#c084fc","#a78bfa"][Math.floor(Math.random()*4)];
+    c.style.animationDuration=(Math.random()*5+3)+"s";
+    document.body.appendChild(c);
+}
+
+</script>
+</body>
+</html>
