@@ -254,12 +254,29 @@ function showSlide(i){
 function nextSlide(){ showSlide(index + 1); }
 function prevSlide(){ showSlide(index - 1); }
 
-setInterval(()=>{ nextSlide(); }, 4000);
+let autoSlide = setInterval(() => {
+    if(index === 6) return; // slide video
+    nextSlide();
+}, 4000);
 
 // VIDEO CONTROL MUSIK
-video.addEventListener("play", () => music.pause());
-video.addEventListener("pause", () => music.play().catch(()=>{}));
-video.addEventListener("ended", () => music.play().catch(()=>{}));
+video.addEventListener("play", () => {
+    clearInterval(autoSlide);
+    music.pause();
+});
+
+video.addEventListener("pause", () => {
+    music.play().catch(()=>{});
+});
+
+video.addEventListener("ended", () => {
+    music.play().catch(()=>{});
+
+    autoSlide = setInterval(() => {
+        if(index === 6) return;
+        nextSlide();
+    }, 4000);
+});
 
 // PESAN
 function showMessage(){
